@@ -1,0 +1,1884 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekonomi Quest: Indeks Harga, Inflasi & Uang (Kelas XI)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Konfigurasi Gaya Kustom & Animasi */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #0f172a, #1e293b 50%, #0f172a 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Pola Latar Halus */
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* Animasi Transisi Kartu */
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-card {
+            animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Animasi Getar saat Jawaban Salah */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Animasi Denyut saat Combo */
+        @keyframes popScale {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+
+        .animate-pop {
+            animation: popScale 0.35s ease-out;
+        }
+
+        /* Glassmorphism Card */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.5);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.7);
+        }
+
+        /* Efek Tombol 3D Halus */
+        .btn-3d {
+            transition: all 0.15s ease;
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(2px);
+        }
+    </style>
+</head>
+<body class="bg-grid-pattern flex flex-col justify-between selection:bg-emerald-500 selection:text-white">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="w-full border-b border-slate-800/80 bg-slate-950/70 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-900/40 shrink-0">
+                    <!-- Ikon Grafik Ekonomi SVG -->
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"
+                        />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-white leading-tight">
+                        Ekonomi <span class="text-emerald-400">Quest</span>
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-slate-400 font-medium">SMA Kelas XI • KD 3.4 & 4.4</p>
+                </div>
+            </div>
+
+            <!-- Kontrol Kanan: Info Modul & Toggle Audio -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button
+                    id="btn-ringkasan"
+                    onclick="toggleSummaryModal(true)"
+                    class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700/80 flex items-center gap-1.5 transition cursor-pointer"
+                    title="Buka Catatan Rumus & Rangkuman Modul"
+                >
+                    <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
+                        />
+                    </svg>
+                    <span class="hidden sm:inline">Ringkasan Rumus</span>
+                    <span class="sm:hidden">Rumus</span>
+                </button>
+
+                <button id="btn-audio" onclick="toggleAudio()" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80 transition cursor-pointer" title="Suara Efek">
+                    <svg id="icon-sound-on" class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"
+                        />
+                    </svg>
+                    <svg id="icon-sound-off" class="w-5 h-5 text-rose-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"
+                        />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-grow flex items-center justify-center px-4 py-6 sm:py-8">
+        <div class="w-full max-w-4xl">
+
+            <!-- ================= 1. LAYAR MULAI (START SCREEN) ================= -->
+            <section id="screen-start" class="glass-panel rounded-3xl p-6 sm:p-10 animate-card">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-4">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Modul Ekonomi Kemendikbud • Kelas XI
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+                        Ekonomi Quest: <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300">Indeks Harga, Inflasi & Uang</span>
+                    </h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Uji penguasaan konsep, analisis kurva makroekonomi, dan perhitungan indeks harga serta kuantitas uang berdasarkan <strong>Modul Ajar KD 3.4 & 4.4</strong>.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <!-- Kolom Kiri: Identitas & Mode Permainan -->
+                    <div class="space-y-5 bg-slate-900/60 p-5 rounded-2xl border border-slate-800">
+                        <div>
+                            <label for="player-name" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                                Nama Pemain / Siswa
+                            </label>
+                            <div class="relative">
+                                <input type="text" id="player-name" maxlength="30" placeholder="Masukkan namamu (opsional)..."
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-800/90 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-sm font-medium transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                                Pilih Mode Permainan
+                            </label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button type="button" onclick="selectMode('belajar')" id="mode-belajar"
+                                    class="mode-btn p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-500/15 text-left transition cursor-pointer">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-lg">📘</span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                    </div>
+                                    <div class="font-bold text-sm text-white">Mode Belajar</div>
+                                    <div class="text-[11px] text-slate-300 mt-0.5">Santai tanpa timer, fokus analisis</div>
+                                </button>
+
+                                <button type="button" onclick="selectMode('tantangan')" id="mode-tantangan"
+                                    class="mode-btn p-3.5 rounded-xl border-2 border-slate-700 bg-slate-800/60 hover:border-slate-600 text-left transition cursor-pointer">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-lg">⚡</span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                                    </div>
+                                    <div class="font-bold text-sm text-white">Mode Tantangan</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">35 dtk/soal + bonus combo</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Pilih Kategori Materi -->
+                    <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-800">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
+                            Pilih Topik / Kegiatan Pembelajaran
+                        </label>
+                        <div class="space-y-2.5" id="topic-list">
+                            <button type="button" onclick="selectTopic('all')" data-topic="all"
+                                class="topic-btn w-full p-3 rounded-xl border-2 border-amber-400/80 bg-amber-500/15 flex items-center justify-between text-left transition cursor-pointer">
+                                <div>
+                                    <div class="font-bold text-sm text-white flex items-center gap-2">
+                                        <span>🏆 Semua Materi (Evaluasi Lengkap)</span>
+                                    </div>
+                                    <div class="text-xs text-slate-300">Campuran KP 1, KP 2, dan KP 3</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-extrabold shrink-0">20 Soal</span>
+                            </button>
+
+                            <button type="button" onclick="selectTopic('kp1')" data-topic="kp1"
+                                class="topic-btn w-full p-3 rounded-xl border-2 border-slate-700/80 bg-slate-800/50 hover:border-slate-600 flex items-center justify-between text-left transition cursor-pointer">
+                                <div>
+                                    <div class="font-bold text-sm text-white">📊 KP 1: Indeks Harga</div>
+                                    <div class="text-xs text-slate-400">IHK, IHP, NTP, Laspeyres, Paasche, Fisher</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 text-xs font-bold shrink-0">8 Soal</span>
+                            </button>
+
+                            <button type="button" onclick="selectTopic('kp2')" data-topic="kp2"
+                                class="topic-btn w-full p-3 rounded-xl border-2 border-slate-700/80 bg-slate-800/50 hover:border-slate-600 flex items-center justify-between text-left transition cursor-pointer">
+                                <div>
+                                    <div class="font-bold text-sm text-white">📈 KP 2: Inflasi & Kebijakan</div>
+                                    <div class="text-xs text-slate-400">Laju inflasi, kurva, dampak, moneter & fiskal</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 text-xs font-bold shrink-0">8 Soal</span>
+                            </button>
+
+                            <button type="button" onclick="selectTopic('kp3')" data-topic="kp3"
+                                class="topic-btn w-full p-3 rounded-xl border-2 border-slate-700/80 bg-slate-800/50 hover:border-slate-600 flex items-center justify-between text-left transition cursor-pointer">
+                                <div>
+                                    <div class="font-bold text-sm text-white">💵 KP 3: Permintaan & Penawaran Uang</div>
+                                    <div class="text-xs text-slate-400">Motif Keynes, kurva MD/MS, Teori Irving Fisher</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 text-xs font-bold shrink-0">8 Soal</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Mulai -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="startQuiz()"
+                        class="btn-3d w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold text-base sm:text-lg shadow-xl shadow-emerald-950/60 flex items-center justify-center gap-2.5 cursor-pointer">
+                        <span>Mulai Petualangan Kuis</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= 2. LAYAR KUIS (QUIZ SCREEN) ================= -->
+            <section id="screen-quiz" class="hidden space-y-4">
+                <!-- Status Bar Atas -->
+                <div class="glass-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                    <!-- Progres Soal & Badge KP -->
+                    <div class="flex items-center gap-3">
+                        <div class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs sm:text-sm font-bold text-white">
+                            Soal <span id="q-current" class="text-emerald-400">1</span>/<span id="q-total">20</span>
+                        </div>
+                        <span id="q-category-badge" class="px-3 py-1.5 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-300 text-xs font-semibold">
+                            KP 1: Indeks Harga
+                        </span>
+                    </div>
+
+                    <!-- Skor, Combo & Timer -->
+                    <div class="flex items-center gap-2.5 sm:gap-3 ml-auto">
+                        <!-- Combo Badge -->
+                        <div id="combo-badge" class="hidden px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold items-center gap-1">
+                            <span>🔥</span> <span id="combo-text">x2</span>
+                        </div>
+
+                        <!-- Timer (Hanya Mode Tantangan) -->
+                        <div id="timer-box" class="hidden px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs sm:text-sm font-extrabold text-amber-400 flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span id="timer-text">35s</span>
+                        </div>
+
+                        <!-- Skor -->
+                        <div class="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs sm:text-sm font-extrabold text-emerald-300">
+                            Skor: <span id="score-text">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar Visual -->
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mt-1">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-300" style="width: 5%"></div>
+                    </div>
+                </div>
+
+                <!-- Kartu Soal Utama -->
+                <div id="question-card" class="glass-panel rounded-3xl p-5 sm:p-8 animate-card">
+                    <!-- Teks Pertanyaan -->
+                    <div id="question-text" class="text-base sm:text-lg font-semibold text-white leading-relaxed mb-5">
+                        Memuat soal...
+                    </div>
+
+                    <!-- Kontainer Media Visual (Tabel Data / Kurva SVG) -->
+                    <div id="question-media" class="hidden mb-6"></div>
+
+                    <!-- Tombol Bantuan (Lifelines) -->
+                    <div id="lifeline-bar" class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-700/70">
+                        <div class="flex items-center gap-2">
+                            <button id="btn-5050" onclick="useFiftyFifty()"
+                                class="px-3 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 disabled:opacity-40 disabled:cursor-not-allowed border border-indigo-400/40 text-indigo-200 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                                <span>✂️ 50:50</span>
+                                <span id="count-5050" class="px-1.5 py-0.5 rounded bg-indigo-500/40 text-[10px]">2</span>
+                            </button>
+
+                            <button id="btn-hint" onclick="useHint()"
+                                class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 disabled:opacity-40 disabled:cursor-not-allowed border border-amber-400/40 text-amber-200 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                                <span>💡 Petunjuk Rumus</span>
+                            </button>
+                        </div>
+
+                        <button onclick="confirmQuit()" class="text-xs text-slate-400 hover:text-rose-400 font-medium transition cursor-pointer">
+                            Keluar Kuis
+                        </button>
+                    </div>
+
+                    <!-- Kotak Petunjuk (Hint) -->
+                    <div id="hint-box" class="hidden mb-5 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-amber-200 text-xs sm:text-sm flex items-start gap-2.5">
+                        <span class="text-base">💡</span>
+                        <div id="hint-text" class="leading-relaxed"></div>
+                    </div>
+
+                    <!-- Pilihan Jawaban (A - E) -->
+                    <div id="options-container" class="space-y-3">
+                        <!-- Diisi oleh JS -->
+                    </div>
+
+                    <!-- Panel Pembahasan & Lanjut -->
+                    <div id="feedback-panel" class="hidden mt-6 pt-5 border-t border-slate-700/80 animate-card">
+                        <div id="feedback-banner" class="p-4 rounded-2xl mb-4 flex items-start gap-3">
+                            <div id="feedback-icon" class="text-2xl shrink-0">✅</div>
+                            <div>
+                                <h4 id="feedback-title" class="font-extrabold text-sm sm:text-base">Jawaban Tepat!</h4>
+                                <p id="feedback-explanation" class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed"></p>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button id="btn-next" onclick="nextQuestion()"
+                                class="btn-3d w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer">
+                                <span id="btn-next-text">Soal Berikutnya</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= 3. LAYAR HASIL (RESULT SCREEN) ================= -->
+            <section id="screen-result" class="hidden glass-panel rounded-3xl p-6 sm:p-10 animate-card">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <div id="result-trophy" class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-4xl shadow-xl shadow-amber-900/40">
+                        🏆
+                    </div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-1">Hasil Evaluasi Kuis</p>
+                    <h2 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-white mb-1">Master Ekonom!</h2>
+                    <p id="result-player-info" class="text-sm text-slate-300">Siswa Ekonomi • Mode Belajar</p>
+                </div>
+
+                <!-- Kartu Statistik Utama -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
+                    <div class="bg-slate-900/70 p-4 rounded-2xl border border-slate-800 text-center">
+                        <div class="text-xs text-slate-400 font-medium mb-1">Total Skor</div>
+                        <div id="res-score" class="text-xl sm:text-2xl font-extrabold text-amber-400">0</div>
+                    </div>
+                    <div class="bg-slate-900/70 p-4 rounded-2xl border border-slate-800 text-center">
+                        <div class="text-xs text-slate-400 font-medium mb-1">Ketuntasan</div>
+                        <div id="res-accuracy" class="text-xl sm:text-2xl font-extrabold text-emerald-400">0%</div>
+                    </div>
+                    <div class="bg-slate-900/70 p-4 rounded-2xl border border-slate-800 text-center">
+                        <div class="text-xs text-slate-400 font-medium mb-1">Jawaban Benar</div>
+                        <div id="res-correct" class="text-xl sm:text-2xl font-extrabold text-white">0/0</div>
+                    </div>
+                    <div class="bg-slate-900/70 p-4 rounded-2xl border border-slate-800 text-center">
+                        <div class="text-xs text-slate-400 font-medium mb-1">Combo Terbaik</div>
+                        <div id="res-streak" class="text-xl sm:text-2xl font-extrabold text-teal-300">0x</div>
+                    </div>
+                </div>
+
+                <!-- Grafik Batang Penguasaan per Kegiatan Pembelajaran -->
+                <div class="bg-slate-900/70 p-5 sm:p-6 rounded-2xl border border-slate-800 mb-8">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300 mb-4 flex items-center gap-2">
+                        <span>📊</span> Analisis Penguasaan Materi (KD 3.4 & 4.4)
+                    </h3>
+                    <div id="mastery-bars" class="space-y-4">
+                        <!-- Diisi oleh JS -->
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Hasil -->
+                <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+                    <button onclick="restartQuiz()"
+                        class="btn-3d px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-extrabold text-sm flex items-center gap-2 shadow-lg cursor-pointer">
+                        <span>🔄 Main Lagi</span>
+                    </button>
+
+                    <button onclick="toggleReviewSection()"
+                        class="px-5 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 flex items-center gap-2 transition cursor-pointer">
+                        <span>📋 Tinjau Jawaban & Pembahasan</span>
+                    </button>
+
+                    <button onclick="downloadReport()"
+                        class="px-5 py-3.5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold text-sm border border-amber-500/40 flex items-center gap-2 transition cursor-pointer">
+                        <span>📥 Unduh Laporan (.txt)</span>
+                    </button>
+                </div>
+
+                <!-- Daftar Tinjauan Soal (Review List) -->
+                <div id="review-container" class="hidden space-y-4 pt-6 border-t border-slate-700/80">
+                    <h3 class="text-base font-extrabold text-white mb-2">Tinjauan Detail Jawaban</h3>
+                    <div id="review-list" class="space-y-3">
+                        <!-- Diisi oleh JS -->
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full py-4 px-4 text-center text-xs text-slate-500 border-t border-slate-800/60 bg-slate-950/50">
+        Sumber Materi: Modul Pembelajaran SMA Ekonomi Kelas XI KD 3.4 & 4.4 (Direktorat SMA - Kemendikbud, Basuki, S.Pd., M.M.)
+    </footer>
+
+    <!-- ================= MODAL RINGKASAN RUMUS MODUL ================= -->
+    <div id="modal-summary" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="glass-panel w-full max-w-2xl max-h-[85vh] rounded-3xl overflow-hidden flex flex-col animate-card">
+            <div class="p-5 border-b border-slate-700/80 flex items-center justify-between bg-slate-900/90">
+                <h3 class="font-extrabold text-base sm:text-lg text-white flex items-center gap-2">
+                    <span class="text-amber-400">📖</span> Ringkasan Rumus & Konsep Modul
+                </h3>
+                <button onclick="toggleSummaryModal(false)" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">
+                    ✕
+                </button>
+            </div>
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
+                    <h4 class="font-bold text-emerald-400 mb-2">1. Rumus Perhitungan Indeks Harga (KP 1)</h4>
+                    <ul class="space-y-1.5 list-disc list-inside text-slate-300">
+                        <li><strong>Agregatif Tidak Tertimbang:</strong> <code class="text-amber-300">IA = (ΣPn / ΣPo) × 100</code></li>
+                        <li><strong>Metode Laspeyres (IL):</strong> <code class="text-amber-300">IL = [Σ(Pn × Qo) / Σ(Po × Qo)] × 100</code> (Penimbang tahun dasar Qo; cenderung <em>overestimate</em>)</li>
+                        <li><strong>Metode Paasche (IP):</strong> <code class="text-amber-300">IP = [Σ(Pn × Qn) / Σ(Po × Qn)] × 100</code> (Penimbang tahun berjalan Qn; cenderung <em>underestimate</em>)</li>
+                        <li><strong>Drobisch & Bowley (ID):</strong> <code class="text-amber-300">ID = (IL + IP) / 2</code></li>
+                        <li><strong>Irving Fisher (IF - Indeks Ideal):</strong> <code class="text-amber-300">IF = √(IL × IP)</code></li>
+                        <li><strong>Marshal Edgeworth (IM):</strong> <code class="text-amber-300">IM = [Σ(Qo + Qn)Pn / Σ(Qo + Qn)Po] × 100</code></li>
+                    </ul>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
+                    <h4 class="font-bold text-emerald-400 mb-2">2. Laju Inflasi & Penggolongannya (KP 2)</h4>
+                    <p class="mb-2"><strong>Rumus Laju Inflasi:</strong> <code class="text-amber-300">[(IHn - IHn-1) / IHn-1] × 100%</code></p>
+                    <ul class="space-y-1 list-disc list-inside text-slate-300">
+                        <li><strong>Keparahan:</strong> Ringan (&lt;10%), Sedang (10%–30%), Berat (30%–100%), Hiperinflasi (&gt;100%).</li>
+                        <li><strong>Kecepatan:</strong> Lunak/Wild (&lt;5%), Cepat/Galloping (≥5%), Meroket/Sky Rocketing (&gt;10%).</li>
+                        <li><strong>Pihak Untung:</strong> Eksportir/penjual, debitur (berutang), spekulan, berpenghasilan tinggi.</li>
+                        <li><strong>Pihak Rugi:</strong> Importir/pembeli, kreditur (pemberi piutang), berpenghasilan tetap & rendah.</li>
+                    </ul>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800">
+                    <h4 class="font-bold text-emerald-400 mb-2">3. Permintaan & Penawaran Uang (KP 3)</h4>
+                    <ul class="space-y-1.5 list-disc list-inside text-slate-300">
+                        <li><strong>Motif Keynes:</strong> Transaksi & Berjaga-jaga (dipengaruhi pendapatan), Spekulasi / <em>Liquidity Preference</em> (berbanding terbalik dengan tingkat bunga).</li>
+                        <li><strong>Teori Kuantitas Uang (Irving Fisher):</strong> <code class="text-amber-300">M × V = P × T</code> (M = jumlah uang beredar, V = kecepatan peredaran uang, P = tingkat harga barang, T = jumlah barang yang diperdagangkan).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL KONFIRMASI KELUAR (PENGGANTI CONFIRM) ================= -->
+    <div id="modal-quit" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="glass-panel w-full max-w-sm rounded-3xl p-6 text-center animate-card">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-2xl">
+                ⚠️
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2">Keluar dari Kuis?</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mb-6">Progres dan skor pada sesi permainan ini tidak akan tersimpan.</p>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="closeQuitModal()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm transition cursor-pointer">
+                    Lanjut Main
+                </button>
+                <button onclick="quitToMenu()" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition cursor-pointer">
+                    Ya, Keluar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SCRIPT LOGIKA KUIS & AUDIO ================= -->
+    <script>
+        /* --------------------------------------------------------------------------
+           1. AUDIO ENGINE (WEB AUDIO API - TANPA ASET EKSTERNAL)
+           -------------------------------------------------------------------------- */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playTone(freq, type = 'sine', duration = 0.15, delay = 0, gainVal = 0.12) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+                gain.gain.setValueAtTime(gainVal, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {
+                // Abaikan jika browser memblokir autoplay audio
+            }
+        }
+
+        function playSound(effect) {
+            if (!soundEnabled) return;
+            switch (effect) {
+                case 'click':
+                    playTone(520, 'sine', 0.08, 0, 0.08);
+                    break;
+                case 'correct':
+                    playTone(523.25, 'triangle', 0.14, 0, 0.14);    // C5
+                    playTone(659.25, 'triangle', 0.14, 0.09, 0.14); // E5
+                    playTone(783.99, 'triangle', 0.24, 0.18, 0.16); // G5
+                    break;
+                case 'wrong':
+                    playTone(240, 'sawtooth', 0.18, 0, 0.1);
+                    playTone(185, 'sawtooth', 0.25, 0.14, 0.1);
+                    break;
+                case 'hint':
+                    playTone(660, 'sine', 0.12, 0, 0.09);
+                    playTone(880, 'sine', 0.18, 0.1, 0.09);
+                    break;
+                case 'finish':
+                    playTone(523.25, 'triangle', 0.15, 0, 0.15);
+                    playTone(659.25, 'triangle', 0.15, 0.12, 0.15);
+                    playTone(783.99, 'triangle', 0.15, 0.24, 0.15);
+                    playTone(1046.50, 'triangle', 0.4, 0.36, 0.18);
+                    break;
+            }
+        }
+
+        function toggleAudio() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('icon-sound-on').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('icon-sound-off').classList.toggle('hidden', soundEnabled);
+            if (soundEnabled) playSound('click');
+        }
+
+        /* --------------------------------------------------------------------------
+           2. GENERATOR VISUAL SVG KURVA EKONOMI (SESUAI GRAFIK MODUL)
+           -------------------------------------------------------------------------- */
+        const svgDiagrams = {
+            // Kurva Demand-Pull Inflation (KP 2)
+            demandPull: `
+                <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 flex flex-col items-center">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Kurva Pergeseran Permintaan Agregat</span>
+                    <svg viewBox="0 0 320 210" class="w-full max-w-xs h-auto">
+                        <!-- Sumbu -->
+                        <line x1="45" y1="20" x2="45" y2="175" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="45" y1="175" x2="295" y2="175" stroke="#94a3b8" stroke-width="2"/>
+                        <text x="20" y="25" fill="#cbd5e1" font-size="12" font-weight="bold">P</text>
+                        <text x="295" y="192" fill="#cbd5e1" font-size="12" font-weight="bold">Q</text>
+                        <text x="32" y="190" fill="#94a3b8" font-size="11">0</text>
+                        <!-- Kurva S -->
+                        <line x1="65" y1="155" x2="250" y2="40" stroke="#38bdf8" stroke-width="3"/>
+                        <text x="255" y="42" fill="#38bdf8" font-size="13" font-weight="bold">S</text>
+                        <!-- Kurva D awal -->
+                        <line x1="80" y1="45" x2="205" y2="160" stroke="#94a3b8" stroke-width="2.5"/>
+                        <text x="208" y="165" fill="#94a3b8" font-size="12" font-weight="bold">D</text>
+                        <!-- Kurva D1 bergeser ke kanan -->
+                        <line x1="135" y1="30" x2="265" y2="150" stroke="#f59e0b" stroke-width="3"/>
+                        <text x="268" y="155" fill="#f59e0b" font-size="13" font-weight="bold">D1</text>
+                        <!-- Panah Pergeseran -->
+                        <path d="M 145 75 L 178 75" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow-amber)"/>
+                        <!-- Titik E dan E1 -->
+                        <line x1="45" y1="106" x2="146" y2="106" stroke="#64748b" stroke-dasharray="4,3"/>
+                        <line x1="146" y1="106" x2="146" y2="175" stroke="#64748b" stroke-dasharray="4,3"/>
+                        <circle cx="146" cy="106" r="4" fill="#cbd5e1"/>
+                        <text x="26" y="110" fill="#cbd5e1" font-size="11">P</text>
+                        <text x="142" y="190" fill="#cbd5e1" font-size="11">Q</text>
+
+                        <line x1="45" y1="81" x2="188" y2="81" stroke="#f59e0b" stroke-dasharray="4,3"/>
+                        <line x1="188" y1="81" x2="188" y2="175" stroke="#f59e0b" stroke-dasharray="4,3"/>
+                        <circle cx="188" cy="81" r="4.5" fill="#f59e0b"/>
+                        <text x="22" y="85" fill="#f59e0b" font-size="11" font-weight="bold">P1</text>
+                        <text x="183" y="190" fill="#f59e0b" font-size="11" font-weight="bold">Q1</text>
+                        <defs>
+                            <marker id="arrow-amber" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                                <path d="M0,0 L6,3 L0,6 Z" fill="#fbbf24"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            `,
+            // Kurva Cost-Push Inflation (KP 2)
+            costPush: `
+                <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 flex flex-col items-center">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Kurva Pergeseran Penawaran Agregat</span>
+                    <svg viewBox="0 0 320 210" class="w-full max-w-xs h-auto">
+                        <line x1="45" y1="20" x2="45" y2="175" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="45" y1="175" x2="295" y2="175" stroke="#94a3b8" stroke-width="2"/>
+                        <text x="20" y="25" fill="#cbd5e1" font-size="12" font-weight="bold">P</text>
+                        <text x="295" y="192" fill="#cbd5e1" font-size="12" font-weight="bold">Q</text>
+                        <text x="32" y="190" fill="#94a3b8" font-size="11">0</text>
+                        <!-- Kurva D -->
+                        <line x1="85" y1="35" x2="245" y2="160" stroke="#38bdf8" stroke-width="3"/>
+                        <text x="248" y="165" fill="#38bdf8" font-size="13" font-weight="bold">D</text>
+                        <!-- Kurva S awal -->
+                        <line x1="95" y1="158" x2="265" y2="55" stroke="#94a3b8" stroke-width="2.5"/>
+                        <text x="268" y="55" fill="#94a3b8" font-size="12" font-weight="bold">S</text>
+                        <!-- Kurva S1 bergeser ke kiri atas -->
+                        <line x1="65" y1="120" x2="225" y2="25" stroke="#f43f5e" stroke-width="3"/>
+                        <text x="228" y="28" fill="#f43f5e" font-size="13" font-weight="bold">S1</text>
+                        <!-- Titik E dan E1 -->
+                        <line x1="45" y1="108" x2="178" y2="108" stroke="#64748b" stroke-dasharray="4,3"/>
+                        <line x1="178" y1="108" x2="178" y2="175" stroke="#64748b" stroke-dasharray="4,3"/>
+                        <circle cx="178" cy="108" r="4" fill="#cbd5e1"/>
+                        <text x="26" y="112" fill="#cbd5e1" font-size="11">P</text>
+                        <text x="174" y="190" fill="#cbd5e1" font-size="11">Q</text>
+
+                        <line x1="45" y1="77" x2="138" y2="77" stroke="#f43f5e" stroke-dasharray="4,3"/>
+                        <line x1="138" y1="77" x2="138" y2="175" stroke="#f43f5e" stroke-dasharray="4,3"/>
+                        <circle cx="138" cy="77" r="4.5" fill="#f43f5e"/>
+                        <text x="22" y="81" fill="#f43f5e" font-size="11" font-weight="bold">P1</text>
+                        <text x="132" y="190" fill="#f43f5e" font-size="11" font-weight="bold">Q1</text>
+                    </svg>
+                </div>
+            `,
+            // Kurva D->D1 & S->S1 seimbang (Evaluasi No 7)
+            balancedShift: `
+                <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 flex flex-col items-center">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Kurva Pergeseran D → D1 dan S → S1</span>
+                    <svg viewBox="0 0 320 210" class="w-full max-w-xs h-auto">
+                        <line x1="45" y1="20" x2="45" y2="175" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="45" y1="175" x2="295" y2="175" stroke="#94a3b8" stroke-width="2"/>
+                        <text x="20" y="25" fill="#cbd5e1" font-size="12" font-weight="bold">P</text>
+                        <text x="295" y="192" fill="#cbd5e1" font-size="12" font-weight="bold">Q</text>
+                        <!-- D & D1 -->
+                        <path d="M 70 40 Q 95 125 180 155" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+                        <text x="65" y="34" fill="#94a3b8" font-size="12" font-weight="bold">D</text>
+                        <path d="M 140 40 Q 165 125 255 155" fill="none" stroke="#34d399" stroke-width="2.5"/>
+                        <text x="135" y="34" fill="#34d399" font-size="12" font-weight="bold">D1</text>
+                        <!-- S & S1 -->
+                        <path d="M 65 140 Q 145 125 185 40" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
+                        <text x="188" y="42" fill="#94a3b8" font-size="12" font-weight="bold">S</text>
+                        <path d="M 135 140 Q 215 125 255 40" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                        <text x="258" y="42" fill="#38bdf8" font-size="12" font-weight="bold">S1</text>
+                        <!-- Garis Harga P tetap -->
+                        <line x1="45" y1="115" x2="205" y2="115" stroke="#fbbf24" stroke-dasharray="4,3"/>
+                        <line x1="125" y1="115" x2="125" y2="175" stroke="#64748b" stroke-dasharray="4,3"/>
+                        <line x1="196" y1="115" x2="196" y2="175" stroke="#64748b" stroke-dasharray="4,3"/>
+                        <circle cx="125" cy="115" r="4" fill="#fff"/>
+                        <circle cx="196" cy="115" r="4" fill="#34d399"/>
+                        <text x="122" y="103" fill="#fff" font-size="11" font-weight="bold">E</text>
+                        <text x="193" y="103" fill="#34d399" font-size="11" font-weight="bold">E1</text>
+                        <text x="25" y="119" fill="#fbbf24" font-size="12" font-weight="bold">P</text>
+                        <text x="120" y="190" fill="#cbd5e1" font-size="11">Q</text>
+                        <text x="190" y="190" fill="#34d399" font-size="11">Q1</text>
+                    </svg>
+                </div>
+            `,
+            // Kurva Permintaan Uang MD -> MD1 (KP 3)
+            moneyDemand: `
+                <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 flex flex-col items-center">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Kurva Permintaan Uang (Money Demand)</span>
+                    <svg viewBox="0 0 320 210" class="w-full max-w-xs h-auto">
+                        <line x1="55" y1="25" x2="55" y2="170" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="55" y1="170" x2="295" y2="170" stroke="#94a3b8" stroke-width="2"/>
+                        <text x="12" y="25" fill="#cbd5e1" font-size="12" font-weight="bold">Bunga</text>
+                        <text x="200" y="192" fill="#cbd5e1" font-size="11" font-weight="bold">Jumlah uang riil</text>
+                        <text x="42" y="185" fill="#94a3b8" font-size="11">0</text>
+                        <!-- MD (kanan) -->
+                        <path d="M 155 35 Q 165 125 270 140" fill="none" stroke="#94a3b8" stroke-width="3"/>
+                        <text x="165" y="42" fill="#94a3b8" font-size="13" font-weight="bold">MD</text>
+                        <!-- MD1 (kiri) -->
+                        <path d="M 90 45 Q 100 135 205 152" fill="none" stroke="#f59e0b" stroke-width="3"/>
+                        <text x="102" y="65" fill="#f59e0b" font-size="13" font-weight="bold">MD1</text>
+                        <!-- Panah ke kiri -->
+                        <path d="M 155 95 L 122 95" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arrow-md)"/>
+                        <defs>
+                            <marker id="arrow-md" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                                <path d="M0,0 L6,3 L0,6 Z" fill="#fbbf24"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            `,
+            // Kurva Penawaran Uang MS -> MS1 (KP 3)
+            moneySupply: `
+                <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 flex flex-col items-center">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Kurva Penawaran Uang (Money Supply)</span>
+                    <svg viewBox="0 0 320 210" class="w-full max-w-xs h-auto">
+                        <line x1="55" y1="25" x2="55" y2="170" stroke="#94a3b8" stroke-width="2"/>
+                        <line x1="55" y1="170" x2="295" y2="170" stroke="#94a3b8" stroke-width="2"/>
+                        <text x="12" y="25" fill="#cbd5e1" font-size="12" font-weight="bold">Bunga</text>
+                        <text x="200" y="192" fill="#cbd5e1" font-size="11" font-weight="bold">Jumlah uang riil</text>
+                        <text x="42" y="185" fill="#94a3b8" font-size="11">0</text>
+                        <!-- MS (kiri) -->
+                        <path d="M 85 135 Q 165 130 200 35" fill="none" stroke="#94a3b8" stroke-width="3"/>
+                        <text x="208" y="42" fill="#94a3b8" font-size="13" font-weight="bold">MS</text>
+                        <!-- MS1 (kanan) -->
+                        <path d="M 135 150 Q 220 145 260 55" fill="none" stroke="#34d399" stroke-width="3"/>
+                        <text x="265" y="72" fill="#34d399" font-size="13" font-weight="bold">MS1</text>
+                        <!-- Panah ke kanan -->
+                        <path d="M 172 95 L 208 95" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrow-ms)"/>
+                        <defs>
+                            <marker id="arrow-ms" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                                <path d="M0,0 L6,3 L0,6 Z" fill="#34d399"/>
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            `
+        };
+
+        /* --------------------------------------------------------------------------
+           3. BANK SOAL LENGKAP BERDASARKAN MODUL (24 SOAL: 8 KP1, 8 KP2, 8 KP3)
+           -------------------------------------------------------------------------- */
+        const questionBank = [
+            // ================= KEGIATAN PEMBELAJARAN 1: INDEKS HARGA (8 SOAL) =================
+            {
+                id: 1,
+                topic: 'kp1',
+                topicLabel: 'KP 1: Indeks Harga',
+                question: 'Badan Pusat Statistik (BPS) mencatat perubahan harga berbagai komoditas setiap bulan menggunakan angka indeks. Apabila hasil perhitungan indeks harga menunjukkan angka < 100, maka kondisi ekonomi yang terjadi adalah ....',
+                options: [
+                    'Harga mengalami kenaikan (terjadi inflasi)',
+                    'Harga mengalami penurunan (terjadi deflasi)',
+                    'Harga tetap (tidak mengalami kenaikan maupun penurunan)',
+                    'Terjadi hiperinflasi yang mengacaukan perekonomian',
+                    'Daya beli masyarakat menurun drastis akibat kenaikan harga'
+                ],
+                answer: 1,
+                hint: 'Ingat patokan tahun dasar indeks harga adalah 100. Jika > 100 berarti naik (inflasi), jika < 100 berarti turun.',
+                explanation: 'Berdasarkan modul KP 1: Jika indeks harga > 100 berarti harga naik (inflasi), jika indeks harga < 100 berarti harga turun (deflasi), dan jika = 100 berarti harga tetap.'
+            },
+            {
+                id: 2,
+                topic: 'kp1',
+                topicLabel: 'KP 1: Indeks Harga',
+                question: 'Perhatikan pernyataan mengenai jenis-jenis indeks harga berikut!<br>' +
+                          '(1) Mengukur harga barang yang diperdagangkan dalam eceran untuk dikonsumsi sendiri.<br>' +
+                          '(2) Mengetahui perkembangan harga makanan, perumahan, sandang, dan aneka barang/jasa.<br>' +
+                          '(3) Mengetahui harga barang secara grosir di tingkat perdagangan besar.<br>' +
+                          '(4) Menilai kesejahteraan petani dilihat dari nilai tukarnya.<br>' +
+                          '(5) Digunakan sebagai indikator utama laju inflasi.<br>' +
+                          '<br>' +
+                          'Peranan <strong>Indeks Harga Konsumen (IHK)</strong> ditunjukkan oleh nomor ....',
+                options: [
+                    '(1), (2), dan (3)',
+                    '(1), (2), dan (5)',
+                    '(2), (3), dan (4)',
+                    '(2), (4), dan (5)',
+                    '(3), (4), dan (5)'
+                ],
+                answer: 1,
+                hint: 'Fokus pada harga eceran barang/jasa yang langsung dikonsumsi rumah tangga dan menjadi indikator inflasi.',
+                explanation: 'IHK mengukur perubahan harga eceran sekelompok barang/jasa konsumsi rumah tangga (makanan, perumahan, sandang, dll.) dan menjadi indikator utama inflasi. Nomor (3) adalah IHPB, sedangkan (4) adalah NTP (It/Ib).'
+            },
+            {
+                id: 3,
+                topic: 'kp1',
+                topicLabel: 'KP 1: Indeks Harga',
+                question: 'Indeks harga yang menunjukkan perbandingan antara indeks harga yang diterima petani (It) dengan indeks harga yang dibayar petani (Ib) dalam bentuk persentase disebut ....',
+                options: [
+                    'Indeks Harga Perdagangan Besar (IHPB)',
+                    'Indeks Harga Produsen (IHP)',
+                    'Nilai Tukar Petani (NTP)',
+                    'Indeks Harga Saham Gabungan (IHSG)',
+                    'Deflator Produk Domestik Bruto'
+                ],
+                answer: 2,
+                hint: 'Indikator ini digunakan untuk mengukur tingkat kesejahteraan petani di sektor agraria.',
+                explanation: 'Nilai Tukar Petani (NTP) adalah perbandingan antara indeks harga yang diterima petani (It) dan indeks harga yang dibayar petani (Ib) dalam persentase. Semakin tinggi NTP, semakin sejahtera kehidupan petani.'
+            },
+            {
+                id: 4,
+                topic: 'kp1',
+                topicLabel: 'KP 1: Indeks Harga',
+                question: 'Perhatikan tabel perkembangan harga 3 macam barang dalam 3 tahun berikut:',
+                media: `
+                    <div class="overflow-x-auto rounded-2xl border border-slate-700 bg-slate-900/90">
+                        <table class="w-full text-xs sm:text-sm text-left text-slate-200">
+                            <thead class="bg-slate-800 text-emerald-300 uppercase text-xs">
+                                <tr>
+                                    <th class="px-4 py-2.5">Jenis Barang</th>
+                                    <th class="px-4 py-2.5 text-right">2008 (Rp)</th>
+                                    <th class="px-4 py-2.5 text-right">2009 (Rp)</th>
+                                    <th class="px-4 py-2.5 text-right">2010 (Rp)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800">
+                                <tr><td class="px-4 py-2 font-medium">Beras (kg)</td><td class="px-4 py-2 text-right">4.000,00</td><td class="px-4 py-2 text-right">5.000,00</td><td class="px-4 py-2 text-right">6.000,00</td></tr>
+                                <tr><td class="px-4 py-2 font-medium">Kecap (btl)</td><td class="px-4 py-2 text-right">5.000,00</td><td class="px-4 py-2 text-right">7.000,00</td><td class="px-4 py-2 text-right">9.000,00</td></tr>
+                                <tr><td class="px-4 py-2 font-medium">Tepung (kg)</td><td class="px-4 py-2 text-right">4.000,00</td><td class="px-4 py-2 text-right">5.000,00</td><td class="px-4 py-2 text-right">6.000,00</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="mt-3 text-sm sm:text-base font-semibold text-white">Apabila tahun 2009 ditetapkan sebagai tahun dasar, dengan metode indeks harga agregatif sederhana (tak tertimbang), maka jenis inflasi pada tahun 2010 adalah ....</p>
+                `,
+                options: [
+                    'Inflasi ringan (di bawah 10%)',
+                    'Hyper inflation (di atas 100%)',
+                    'Inflasi sedang (antara 10% – 30%)',
+                    'Inflasi sangat ringan (di bawah 5%)',
+                    'Inflasi berat (antara 30% – 100%)'
+                ],
+                answer: 2,
+                hint: 'Gunakan rumus IA = (ΣPn / ΣPo) × 100. ΣP2010 = 21.000 dan ΣP2009 = 17.000.',
+                explanation: 'ΣP2010 = 6.000 + 9.000 + 6.000 = 21.000. ΣP2009 (tahun dasar) = 5.000 + 7.000 + 5.000 = 17.000. IA = (21.000 / 17.000) × 100 = 123,53. Kenaikan harga 23,53% berada di rentang 10%–30% sehingga termasuk Inflasi Sedang.'
+            },
+            {
+                id: 5,
+                topic: 'kp1',
+                topicLabel: 'KP 1: Indeks Harga',
+                question: 'Perhatikan tabel data harga dan kuantitas 5 komoditas pakaian berikut ini:',
+                media: `
+                    <div class="overflow-x-auto rounded-2xl border border-slate-700 bg-slate-900/90">
+                        <table class="w-full text-xs text-left text-slate-200">
+                            <thead class="bg-slate-800 text-amber-300 uppercase">
+                                <tr>
+                                    <th class="px-3 py-2">Komoditas</th>
+                                    <th class="px-3 py-2 text-right">P 2014</th>
+                                    <th class="px-3 py-2 text-right">P 2015</th>
+                                    <th class="px-3 py-2 text-right">Q 2014</th>
+                                    <th class="px-3 py-2 text-right">Q 2015</th>
+                                    <th class="px-3 py-2 text-right">Pn·Qo</th>
+                                    <th class="px-3 py-2 text-right">Po·Qo</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800">
+                                <tr>
+                                    <td class="px-3 py-1.5">Baju</td>
+                                    <td class="px-3 py-1.5 text-right">100</td>
+                                    <td class="px-3 py-1.5 text-right">110</td>
+                                    <td class="px-3 py-1.5 text-right">200</td>
+                                    <td class="px-3 py-1.5 text-right">250</td>
+                                    <td class="px-3 py-1.5 text-right">22.000</td>
+                                    <td class="px-3 py-1.5 text-right">20.000</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-1.5">Jaket</td>
+                                    <td class="px-3 py-1.5 text-right">150</td>
+                                    <td class="px-3 py-1.5 text-right">160</td>
+                                    <td class="px-3 py-1.5 text-right">100</td>
+                                    <td class="px-3 py-1.5 text-right">125</td>
+                                    <td class="px-3 py-1.5 text-right">16.000</td>
+                                    <td class="px-3 py-1.5 text-right">15.000</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-1.5">Kaos</td>
+                                    <td class="px-3 py-1.5 text-right">50</td>
+                                    <td class="px-3 py-1.5 text-right">50</td>
+                                    <td class="px-3 py-1.5 text-right">250</td>
+                                    <td class="px-3 py-1.5 text-right">300</td>
+                                    <td class="px-3 py-1.5 text-right">12.500</td>
+                                    <td class="px-3 py-1.5 text-right">12.500</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-1.5">Tas</td>
+                                    <td class="px-3 py-1.5 text-right">200</td>
+                                    <td class="px-3 py-1.5 text-right">225</td>
+                                    <td class="px-3 py-1.5 text-right">50</td>
+                                    <td class="px-3 py-1.5 text-right">60</td>
+                                    <td class="px-3 py-1.5 text-right">11.250</td>
+                                    <td class="px-3 py-1.5 text-right">10.000</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-3 py-1.5">Sepatu</td>
+                                    <td class="px-3 py-1.5 text-right">150</td>
+                                    <td class="px-3 py-1.5 text-right">150</td>
+                                    <td class="px-3 py-1.5 text-right">100</td>
+                                    <td class="px-3 py-1.5 text-right">100</td>
+                                    <td class="px-3 py-1.5 text-right">15.000</td>
+                                    <td class="px-3 py-1.5 text-right">15.000</td>
+                                </tr>
+                                <tr class="bg-slate-800/80 font-bold text-emerald-300"><td class="px-3 py-2" colspan="5">JUMLAH (Σ)</td><td class="px-3 py-2 text-right">76.750</td><td class="px-3 py-2 text-right">72.500</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="mt-3 text-sm sm:text-base font-semibold text-white">Berdasarkan tabel di atas, besar indeks harga tahun 2015 apabila dihitung menggunakan <strong>Metode Laspeyres (IL)</strong> adalah ....</p>
+                `,
+                options: [
+                    '104,45',
+                    '105,62',
+                    '105,86',
+                    '106,12',
+                    '107,21'
+                ],
+                answer: 2,
+                hint: 'Rumus Indeks Laspeyres: IL = [Σ(Pn × Qo) / Σ(Po × Qo)] × 100.',
+                explanation: 'IL = (ΣPn·Qo / ΣPo·Qo) × 100 = (76.750 / 72.500) × 100 = 105,86.'
+            },
+            {
+                id: 6,
+                topic: 'kp1',
+                topicLabel: 'KP 1: Indeks Harga',
+                question: 'Dalam perhitungan indeks harga tertimbang, Metode Laspeyres memiliki kelemahan hasil perhitungan cenderung lebih besar (<em>overestimate</em>), sedangkan Metode Paasche cenderung lebih rendah (<em>underestimate</em>). Metode kompromi yang dianggap paling ideal dengan mencari rata-rata ukur dari indeks Laspeyres dan Paasche adalah ....',
+                options: [
+                    'Metode Drobisch and Bowley (ID)',
+                    'Metode Irving Fisher (IF)',
+                    'Metode Marshal Edgeworth (IM)',
+                    'Metode Angka Indeks Rantai',
+                    'Metode Agregatif Tidak Tertimbang (IA)'
+                ],
+                answer: 1,
+                hint: 'Rumusnya menggunakan akar kuadrat dari perkalian IL dan IP: √(IL × IP).',
+                explanation: 'Irving Fisher (IF) menghitung indeks kompromi ideal menggunakan rata-rata ukur (geometrik) dari indeks Laspeyres dan Paasche dengan rumus IF = √(IL × IP).'
+            },
+            {
+                id: 7,
+                topic: 'kp1',
+                topicLabel: 'KP 1: Indeks Harga',
+                question: 'Salah satu tujuan penyusunan indeks harga adalah digunakan sebagai <strong>deflator</strong>. Maksud dari fungsi indeks harga sebagai deflator adalah ....',
+                options: [
+                    'Menetapkan harga eceran tertinggi di pasar tradisional',
+                    'Menghilangkan pengaruh perubahan harga dengan membagi nilai tertentu dengan indeks harga yang sesuai',
+                    'Menentukan besaran suku bunga acuan Bank Indonesia',
+                    'Menghitung jumlah cadangan devisa negara dalam satu tahun',
+                    'Menekan jumlah uang beredar melalui penjualan surat berharga'
+                ],
+                answer: 1,
+                hint: 'Deflator berkaitan dengan konversi nilai nominal menjadi nilai riil dengan membagi nilai tersebut terhadap indeks harga.',
+                explanation: 'Menurut modul KP 1 poin 3c, indeks harga sebagai deflator berarti pengaruh perubahan harga dapat dihilangkan dengan membagi nilai tertentu dengan indeks harga yang sesuai (proses deflasi).'
+            },
+            {
+                id: 8,
+                topic: 'kp1',
+                topicLabel: 'KP 1: Indeks Harga',
+                question: 'Diketahui data perhitungan agregatif tertimbang tahun 2015 menunjukkan Σ(Pn × Qn) = 91.000 dan Σ(Po × Qn) = 85.750. Apabila dihitung menggunakan <strong>Metode Paasche (IP)</strong>, besarnya indeks harga adalah ....',
+                options: [
+                    '104,45',
+                    '105,62',
+                    '105,86',
+                    '106,12',
+                    '107,21'
+                ],
+                answer: 3,
+                hint: 'Rumus Metode Paasche: IP = [Σ(Pn × Qn) / Σ(Po × Qn)] × 100.',
+                explanation: 'IP = [Σ(Pn × Qn) / Σ(Po × Qn)] × 100 = (91.000 / 85.750) × 100 = 106,12 (Soal Evaluasi No. 4 pada modul).'
+            },
+
+            // ================= KEGIATAN PEMBELAJARAN 2: INFLASI (8 SOAL) =================
+            {
+                id: 9,
+                topic: 'kp2',
+                topicLabel: 'KP 2: Inflasi',
+                question: 'Indeks harga konsumen pada bulan Juli 2015 tercatat sebesar 110 dan pada bulan Agustus 2015 meningkat menjadi 112. Berdasarkan data tersebut, besarnya laju inflasi pada bulan Agustus 2015 adalah ....',
+                options: [
+                    '1,78%',
+                    '1,82%',
+                    '2,00%',
+                    '2,18%',
+                    '11,20%'
+                ],
+                answer: 1,
+                hint: 'Laju Inflasi = [(IH Agustus - IH Juli) / IH Juli] × 100%.',
+                explanation: 'Laju Inflasi Agustus 2015 = [(112 - 110) / 110] × 100% = (2 / 110) × 100% = 1,82%.'
+            },
+            {
+                id: 10,
+                topic: 'kp2',
+                topicLabel: 'KP 2: Inflasi',
+                question: 'Perhatikan kurva keseimbangan pasar berikut ini:',
+                media: svgDiagrams.demandPull + `<p class="mt-3 text-sm sm:text-base font-semibold text-white">Berdasarkan kurva di atas, telah terjadi kenaikan harga umum (inflasi) dari P ke P1 akibat pergeseran kurva D ke D1 yang disebabkan oleh ....</p>`,
+                options: [
+                    'Cost-push inflation akibat kenaikan upah buruh',
+                    'Demand-pull inflation akibat kenaikan permintaan agregat',
+                    'Imported inflation karena kenaikan harga barang impor',
+                    'Penurunan biaya produksi di sektor industri',
+                    'Kebijakan anggaran surplus oleh pemerintah'
+                ],
+                answer: 1,
+                hint: 'Perhatikan kurva yang bergeser ke kanan adalah kurva D (Demand/Permintaan) menjadi D1.',
+                explanation: 'Pergeseran kurva permintaan dari D ke D1 menunjukkan peningkatan permintaan total yang melebihi penawaran sehingga harga naik dari P ke P1. Kondisi ini disebut Demand-Pull Inflation.'
+            },
+            {
+                id: 11,
+                topic: 'kp2',
+                topicLabel: 'KP 2: Inflasi',
+                question: 'Perhatikan kurva pergeseran penawaran berikut ini:',
+                media: svgDiagrams.costPush + `<p class="mt-3 text-sm sm:text-base font-semibold text-white">Kenaikan harga dari P ke P1 disertai penurunan jumlah barang dari Q ke Q1 seperti pada kurva di atas terjadi karena ....</p>`,
+                options: [
+                    'Meningkatnya daya beli konsumen secara tiba-tiba',
+                    'Cost-push inflation akibat meningkatnya biaya produksi',
+                    'Demand-pull inflation akibat kelebihan likuiditas pasar',
+                    'Peningkatan subsidi bahan bakar oleh pemerintah',
+                    'Penurunan tarif pajak pertambahan nilai (PPN)'
+                ],
+                answer: 1,
+                hint: 'Kurva S (Supply/Penawaran) bergeser ke kiri atas menjadi S1.',
+                explanation: 'Kenaikan biaya produksi (bahan baku, upah, energi) menyebabkan produsen mengurangi penawaran (kurva S bergeser ke S1) dan menaikkan harga dari P ke P1. Inilah yang disebut Cost-Push Inflation.'
+            },
+            {
+                id: 12,
+                topic: 'kp2',
+                topicLabel: 'KP 2: Inflasi',
+                question: 'Perhatikan kurva berikut ini:',
+                media: svgDiagrams.balancedShift + `<p class="mt-3 text-sm sm:text-base font-semibold text-white">Berdasarkan kurva di atas, kurva D bergeser ke D1 dan kurva S bergeser ke S1 secara bersamaan. Kesimpulan yang paling tepat adalah ....</p>`,
+                options: [
+                    'Telah terjadi inflasi berat akibat lonjakan permintaan',
+                    'Telah terjadi inflasi ringan karena peningkatan penawaran',
+                    'Tidak terjadi inflasi karena kenaikan permintaan diimbangi oleh kenaikan penawaran',
+                    'Terjadi deflasi karena jumlah permintaan masyarakat menurun',
+                    'Terjadi stagnasi ekonomi karena kuantitas barang tidak berubah'
+                ],
+                answer: 2,
+                hint: 'Perhatikan posisi titik P (harga) pada keseimbangan awal E dan keseimbangan baru E1.',
+                explanation: 'Pada kurva terlihat titik E dan E1 berada pada garis harga P yang sama. Artinya tidak terjadi inflasi karena bertambahnya permintaan (D→D1) diimbangi secara proporsional oleh bertambahnya penawaran (S→S1).'
+            },
+            {
+                id: 13,
+                topic: 'kp2',
+                topicLabel: 'KP 2: Inflasi',
+                question: 'Inflasi memberikan dampak yang berbeda bagi berbagai kelompok masyarakat. Pasangan pihak yang <strong>diuntungkan</strong> dan <strong>dirugikan</strong> saat terjadi inflasi adalah ....',
+                options: [
+                    'Untung: Kreditur & Importir | Rugi: Debitur & Eksportir',
+                    'Untung: Pegawai berpenghasilan tetap | Rugi: Spekulan',
+                    'Untung: Debitur & Eksportir | Rugi: Kreditur & Berpenghasilan tetap',
+                    'Untung: Masyarakat berpenghasilan rendah | Rugi: Pengusaha/Penjual',
+                    'Untung: Konsumen & Penabung | Rugi: Pemilik harta tetap'
+                ],
+                answer: 2,
+                hint: 'Saat nilai riil uang turun, orang yang memiliki utang (debitur) membayar dengan nilai uang riil yang lebih kecil.',
+                explanation: 'Menurut tabel modul KP 2: Pihak yang diuntungkan adalah Eksportir/penjual, Debitur (pihak yang berutang), Spekulan, dan berpenghasilan tinggi. Pihak yang dirugikan adalah Importir, Kreditur (pemberi utang), serta masyarakat berpenghasilan tetap dan rendah.'
+            },
+            {
+                id: 14,
+                topic: 'kp2',
+                topicLabel: 'KP 2: Inflasi',
+                question: 'Untuk menekan laju inflasi yang tinggi, Bank Indonesia sebagai bank sentral dapat menerapkan <strong>kebijakan moneter kontraktif</strong> dengan cara ....',
+                options: [
+                    'Menurunkan tingkat suku bunga diskonto dan membeli SBI',
+                    'Menaikkan suku bunga diskonto, menjual SBI, dan menaikkan cadangan kas minimum',
+                    'Menaikkan tarif pajak penghasilan dan menerapkan anggaran surplus',
+                    'Menetapkan kebijakan harga eceran tertinggi (HET) di pasar',
+                    'Menurunkan syarat pemberian kredit 5C agar kredit meningkat'
+                ],
+                answer: 1,
+                hint: 'Bedakan instrumen Bank Sentral (moneter) dengan instrumen Pemerintah/APBN (fiskal).',
+                explanation: 'Kebijakan moneter untuk mengatasi inflasi bertujuan mengurangi jumlah uang beredar melalui: menaikkan suku bunga (politik diskonto), menjual surat berharga/SBI (operasi pasar terbuka), menaikkan cash ratio, kredit selektif (5C), dan moral suasion.'
+            },
+            {
+                id: 15,
+                topic: 'kp2',
+                topicLabel: 'KP 2: Inflasi',
+                question: 'Perhatikan instrumen kebijakan pemerintah berikut:<br>' +
+                          '• Meningkatkan tarif pajak<br>' +
+                          '• Mengatur pengeluaran pemerintah melalui anggaran surplus APBN<br>' +
+                          '• Mengurangi pinjaman atau menjual Surat Utang Negara (SUN)<br>' +
+                          '<br>' +
+                          'Langkah-langkah tersebut termasuk ke dalam upaya mengatasi inflasi melalui ....',
+                options: [
+                    'Kebijakan Moneter',
+                    'Kebijakan Fiskal',
+                    'Kebijakan Nonmoneter dan Nonfiskal',
+                    'Kebijakan Pasar Terbuka',
+                    'Kebijakan Dorongan Moral'
+                ],
+                answer: 1,
+                hint: 'Kebijakan ini berkaitan langsung dengan penerimaan dan pengeluaran negara dalam APBN.',
+                explanation: 'Pengaturan pajak, politik anggaran (anggaran surplus), dan pinjaman pemerintah/SUN merupakan tiga instrumen utama Kebijakan Fiskal untuk mengendalikan inflasi.'
+            },
+            {
+                id: 16,
+                topic: 'kp2',
+                topicLabel: 'KP 2: Inflasi',
+                question: 'Apabila suatu negara mengalami laju inflasi sebesar 45% dalam satu tahun sehingga masyarakat enggan menabung dan lebih memilih menyimpan barang, maka berdasarkan tingkat keparahannya kondisi tersebut tergolong ....',
+                options: [
+                    'Inflasi ringan',
+                    'Inflasi sedang',
+                    'Inflasi berat',
+                    'Inflasi sangat berat (hiperinflasi)',
+                    'Inflasi lunak (wild inflation)'
+                ],
+                answer: 2,
+                hint: 'Klasifikasi keparahan: Ringan (<10%), Sedang (10–30%), Berat (30–100%), Hiperinflasi (>100%).',
+                explanation: 'Inflasi antara 30%–100% per tahun termasuk Inflasi Berat, yang sudah mengacaukan perekonomian karena masyarakat enggan menabung dan lebih senang menimbun barang.'
+            },
+
+            // ================= KEGIATAN PEMBELAJARAN 3: PERMINTAAN & PENAWARAN UANG (8 SOAL) =================
+            {
+                id: 17,
+                topic: 'kp3',
+                topicLabel: 'KP 3: Permintaan & Penawaran Uang',
+                question: 'Menurut teori preferensi likuiditas dari John Maynard Keynes, masyarakat memegang uang tunai untuk memenuhi tiga motif utama, yaitu ....',
+                options: [
+                    'Konsumsi, produksi, dan distribusi',
+                    'Transaksi, berjaga-jaga, dan spekulasi',
+                    'Investasi, tabungan, dan pinjaman',
+                    'Ekspor, impor, dan cadangan devisa',
+                    'Pajak, subsidi, dan belanja negara'
+                ],
+                answer: 1,
+                hint: 'Ingat 3 keinginan memegang uang kas dalam analisis J.M. Keynes.',
+                explanation: 'Menurut John Maynard Keynes, permintaan uang didorong oleh tiga motif: (1) motif transaksi, (2) motif berjaga-jaga, dan (3) motif spekulasi.'
+            },
+            {
+                id: 18,
+                topic: 'kp3',
+                topicLabel: 'KP 3: Permintaan & Penawaran Uang',
+                question: 'Dalam analisis kurva permintaan uang untuk tujuan <strong>spekulasi (Liquidity Preference)</strong>, hubungan antara tingkat suku bunga dengan jumlah permintaan uang tunai adalah ....',
+                options: [
+                    'Berbanding lurus; makin tinggi bunga makin besar permintaan uang spekulasi',
+                    'Berbanding terbalik; makin tinggi bunga makin kecil permintaan uang spekulasi',
+                    'Tidak saling memengaruhi karena hanya ditentukan oleh pendapatan nasional',
+                    'Selalu konstan pada setiap tingkat suku bunga bank umum',
+                    'Berbanding lurus dengan tingkat inflasi dan harga komoditas ekspor'
+                ],
+                answer: 1,
+                hint: 'Jika bunga tinggi, orang lebih suka membeli surat berharga/menabung daripada memegang uang tunai untuk spekulasi.',
+                explanation: 'Pada kurva Liquidity Preference (LP), permintaan uang untuk motif spekulasi ditentukan oleh tingkat bunga secara negatif (berbanding terbalik): saat bunga tinggi (ia), permintaan uang kecil (Ma), dan sebaliknya.'
+            },
+            {
+                id: 19,
+                topic: 'kp3',
+                topicLabel: 'KP 3: Permintaan & Penawaran Uang',
+                question: 'Perhatikan kurva permintaan uang berikut ini:',
+                media: svgDiagrams.moneyDemand + `<p class="mt-3 text-sm sm:text-base font-semibold text-white">Berdasarkan kurva di atas, pergeseran kurva MD ke MD1 menunjukkan bahwa ....</p>`,
+                options: [
+                    'Terjadi penurunan jumlah permintaan uang di masyarakat',
+                    'Jumlah uang yang beredar tidak mengalami perubahan',
+                    'Terjadi penambahan jumlah permintaan uang di masyarakat',
+                    'Terjadi penambahan permintaan uang karena MD bergeser ke kanan',
+                    'Tingkat suku bunga bank sentral turun drastis'
+                ],
+                answer: 0,
+                hint: 'Perhatikan arah panah pergeseran dari MD ke MD1 bergerak ke sebelah kiri.',
+                explanation: 'Pergeseran kurva permintaan uang dari MD ke MD1 (bergeser ke kiri) menunjukkan terjadinya penurunan jumlah permintaan uang di masyarakat pada tingkat bunga yang sama.'
+            },
+            {
+                id: 20,
+                topic: 'kp3',
+                topicLabel: 'KP 3: Permintaan & Penawaran Uang',
+                question: 'Perhatikan kurva penawaran uang berikut ini:',
+                media: svgDiagrams.moneySupply + `<p class="mt-3 text-sm sm:text-base font-semibold text-white">Berdasarkan kurva di atas, pergeseran kurva MS ke MS1 menunjukkan bahwa ....</p>`,
+                options: [
+                    'Terjadi penurunan jumlah penawaran uang di masyarakat',
+                    'Jumlah uang yang beredar tidak mengalami perubahan',
+                    'Terjadi penambahan jumlah penawaran uang di masyarakat',
+                    'Terjadi penurunan penawaran uang karena MS bergeser ke kanan',
+                    'Bank sentral menarik uang beredar melalui penjualan SBI'
+                ],
+                answer: 2,
+                hint: 'Kurva penawaran uang (MS) bergeser ke sebelah kanan menjadi MS1.',
+                explanation: 'Pergeseran kurva penawaran uang dari MS ke MS1 (bergeser ke kanan) berarti terjadi penambahan jumlah penawaran uang (uang beredar) di masyarakat.'
+            },
+            {
+                id: 21,
+                topic: 'kp3',
+                topicLabel: 'KP 3: Permintaan & Penawaran Uang',
+                question: 'Perhatikan faktor-faktor berikut:<br>' +
+                          '(1) Kebutuhan untuk bertransaksi<br>' +
+                          '(2) Tingkat inflasi<br>' +
+                          '(3) Tingkat produksi dan pendapatan nasional<br>' +
+                          '(4) Motif berjaga-jaga<br>' +
+                          '(5) Kegiatan spekulasi<br>' +
+                          '(6) Kondisi kesehatan dunia perbankan<br>' +
+                          '<br>' +
+                          'Faktor-faktor yang memengaruhi <strong>permintaan uang</strong> di masyarakat ditunjukkan oleh nomor ....',
+                options: [
+                    '(1), (2), dan (3)',
+                    '(1), (3), dan (6)',
+                    '(1), (4), dan (5)',
+                    '(2), (3), dan (4)',
+                    '(3), (4), dan (5)'
+                ],
+                answer: 2,
+                hint: 'Pilih tiga motif utama permintaan uang menurut J.M. Keynes.',
+                explanation: 'Faktor yang memengaruhi permintaan uang adalah kebutuhan transaksi (1), motif berjaga-jaga (4), dan kegiatan spekulasi (5). Sedangkan nomor (2), (3), dan (6) memengaruhi penawaran uang.'
+            },
+            {
+                id: 22,
+                topic: 'kp3',
+                topicLabel: 'KP 3: Permintaan & Penawaran Uang',
+                question: 'Salah satu teori nilai uang yang terkenal adalah Teori Transaksi (Kuantitatif) dengan persamaan matematis <strong>M · V = P · T</strong>. Tokoh ekonom yang mengemukakan teori kuantitas uang tersebut adalah ....',
+                options: [
+                    'Adam Smith',
+                    'David Ricardo',
+                    'John Stuart Mill',
+                    'John Maynard Keynes',
+                    'Irving Fisher'
+                ],
+                answer: 4,
+                hint: 'Nama tokohnya sama dengan penemu rumus angka indeks kompromi ideal.',
+                explanation: 'Teori Transaksi / Kuantitatif Uang (M·V = P·T) dikemukakan oleh Irving Fisher, di mana M = jumlah uang beredar, V = kecepatan peredaran uang, P = tingkat harga barang, dan T = jumlah barang yang diperdagangkan.'
+            },
+            {
+                id: 23,
+                topic: 'kp3',
+                topicLabel: 'KP 3: Permintaan & Penawaran Uang',
+                question: 'Diketahui data moneter pada suatu daerah sebagai berikut:<br>' +
+                          '• Jumlah uang yang beredar (M) = Rp5.000.000.000,00 (Rp5 Miliar)<br>' +
+                          '• Kecepatan peredaran uang (V) = 5 kali dalam setahun<br>' +
+                          '• Harga per unit barang (P) = Rp25.000,00<br>' +
+                          '<br>' +
+                          'Berdasarkan Teori Kuantitas Uang, jumlah barang yang diperdagangkan (T) berjumlah ....',
+                options: [
+                    '1.000.000 unit',
+                    '500.000 unit',
+                    '100.000 unit',
+                    '10.000 unit',
+                    '1.000 unit'
+                ],
+                answer: 0,
+                hint: 'Gunakan rumus M × V = P × T, sehingga T = (M × V) / P.',
+                explanation: 'T = (M × V) / P = (5.000.000.000 × 5) / 25.000 = 25.000.000.000 / 25.000 = 1.000.000 unit.'
+            },
+            {
+                id: 24,
+                topic: 'kp3',
+                topicLabel: 'KP 3: Permintaan & Penawaran Uang',
+                question: 'Diketahui data perekonomian suatu negara:<br>' +
+                          '• Jumlah uang yang beredar (M) = Rp5 Miliar<br>' +
+                          '• Kecepatan peredaran uang (V) = 5 kali dalam setahun<br>' +
+                          '• Jumlah barang yang diperdagangkan (T) = 100.000 unit<br>' +
+                          '<br>' +
+                          'Berdasarkan data tersebut, tingkat harga per unit barang (P) adalah sebesar ....',
+                options: [
+                    'Rp500.000,00',
+                    'Rp250.000,00',
+                    'Rp100.000,00',
+                    'Rp25.000,00',
+                    'Rp10.000,00'
+                ],
+                answer: 1,
+                hint: 'Gunakan rumus P = (M × V) / T.',
+                explanation: 'P = (M × V) / T = (5.000.000.000 × 5) / 100.000 = 25.000.000.000 / 100.000 = Rp250.000,00 (Soal Evaluasi No. 15 pada modul).'
+            }
+        ];
+
+        /* --------------------------------------------------------------------------
+           4. STATE PERMAINAN
+           -------------------------------------------------------------------------- */
+        let state = {
+            playerName: 'Siswa Ekonomi',
+            mode: 'belajar',       // 'belajar' | 'tantangan'
+            topic: 'all',          // 'all' | 'kp1' | 'kp2' | 'kp3'
+            questions: [],
+            currentIndex: 0,
+            score: 0,
+            streak: 0,
+            maxStreak: 0,
+            lifeline5050: 2,
+            hintUsed: false,
+            answered: false,
+            timerInterval: null,
+            timeLeft: 35,
+            history: []            // Menyimpan catatan jawaban user untuk review & laporan
+        };
+
+        /* --------------------------------------------------------------------------
+           5. PENGATURAN LAYAR MULAI (START SCREEN)
+           -------------------------------------------------------------------------- */
+        function selectMode(mode) {
+            playSound('click');
+            state.mode = mode;
+
+            const btnBelajar = document.getElementById('mode-belajar');
+            const btnTantangan = document.getElementById('mode-tantangan');
+
+            if (mode === 'belajar') {
+                btnBelajar.className = 'mode-btn p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-500/15 text-left transition cursor-pointer';
+                btnBelajar.querySelector('span.rounded-full').className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+
+                btnTantangan.className = 'mode-btn p-3.5 rounded-xl border-2 border-slate-700 bg-slate-800/60 hover:border-slate-600 text-left transition cursor-pointer';
+                btnTantangan.querySelector('span.rounded-full').className = 'w-2.5 h-2.5 rounded-full bg-slate-600';
+            } else {
+                btnTantangan.className = 'mode-btn p-3.5 rounded-xl border-2 border-amber-400 bg-amber-500/15 text-left transition cursor-pointer';
+                btnTantangan.querySelector('span.rounded-full').className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+
+                btnBelajar.className = 'mode-btn p-3.5 rounded-xl border-2 border-slate-700 bg-slate-800/60 hover:border-slate-600 text-left transition cursor-pointer';
+                btnBelajar.querySelector('span.rounded-full').className = 'w-2.5 h-2.5 rounded-full bg-slate-600';
+            }
+        }
+
+        function selectTopic(topic) {
+            playSound('click');
+            state.topic = topic;
+
+            document.querySelectorAll('.topic-btn').forEach(btn => {
+                const t = btn.getAttribute('data-topic');
+                const badge = btn.querySelector('span:last-child');
+                if (t === topic) {
+                    btn.className = 'topic-btn w-full p-3 rounded-xl border-2 border-amber-400/80 bg-amber-500/15 flex items-center justify-between text-left transition cursor-pointer';
+                    badge.className = 'px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-extrabold shrink-0';
+                } else {
+                    btn.className = 'topic-btn w-full p-3 rounded-xl border-2 border-slate-700/80 bg-slate-800/50 hover:border-slate-600 flex items-center justify-between text-left transition cursor-pointer';
+                    badge.className = 'px-2.5 py-1 rounded-lg bg-slate-700 text-slate-300 text-xs font-bold shrink-0';
+                }
+            });
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        /* --------------------------------------------------------------------------
+           6. LOGIKA UTAMA PERMAINAN KUIS
+           -------------------------------------------------------------------------- */
+        function startQuiz() {
+            playSound('click');
+            const inputName = document.getElementById('player-name').value.trim();
+            state.playerName = inputName || 'Siswa Ekonomi';
+
+            // Filter & acak soal sesuai topik pilihan
+            if (state.topic === 'all') {
+                // Ambil 20 soal campuran dari seluruh bank soal (24 soal)
+                state.questions = shuffleArray(questionBank).slice(0, 20);
+            } else {
+                state.questions = shuffleArray(questionBank.filter(q => q.topic === state.topic));
+            }
+
+            state.currentIndex = 0;
+            state.score = 0;
+            state.streak = 0;
+            state.maxStreak = 0;
+            state.lifeline5050 = 2;
+            state.history = [];
+
+            // Switch layar
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+
+            // Tampilkan/sembunyikan timer sesuai mode
+            const timerBox = document.getElementById('timer-box');
+            if (state.mode === 'tantangan') {
+                timerBox.classList.remove('hidden');
+            } else {
+                timerBox.classList.add('hidden');
+            }
+
+            document.getElementById('q-total').textContent = state.questions.length;
+            updateLifelineUI();
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            clearInterval(state.timerInterval);
+            state.answered = false;
+            state.hintUsed = false;
+
+            const q = state.questions[state.currentIndex];
+            const total = state.questions.length;
+
+            // Update header status
+            document.getElementById('q-current').textContent = state.currentIndex + 1;
+            document.getElementById('q-category-badge').textContent = q.topicLabel;
+            document.getElementById('score-text').textContent = state.score;
+            document.getElementById('progress-bar').style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+            // Combo badge
+            const comboBadge = document.getElementById('combo-badge');
+            if (state.streak >= 2) {
+                comboBadge.classList.remove('hidden');
+                comboBadge.classList.add('flex');
+                document.getElementById('combo-text').textContent = `Combo x${state.streak}`;
+            } else {
+                comboBadge.classList.add('hidden');
+                comboBadge.classList.remove('flex');
+            }
+
+            // Reset Hint & Feedback Panel
+            document.getElementById('hint-box').classList.add('hidden');
+            document.getElementById('btn-hint').disabled = false;
+            document.getElementById('feedback-panel').classList.add('hidden');
+            updateLifelineUI();
+
+            // Animasi ulang kartu soal
+            const card = document.getElementById('question-card');
+            card.classList.remove('animate-card', 'animate-shake');
+            void card.offsetWidth; // trigger reflow
+            card.classList.add('animate-card');
+
+            // Isi teks pertanyaan & media (tabel / kurva SVG)
+            document.getElementById('question-text').innerHTML = q.question;
+            const mediaContainer = document.getElementById('question-media');
+            if (q.media) {
+                mediaContainer.innerHTML = q.media;
+                mediaContainer.classList.remove('hidden');
+            } else {
+                mediaContainer.innerHTML = '';
+                mediaContainer.classList.add('hidden');
+            }
+
+            // Render opsi jawaban A - E
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `opt-btn-${idx}`;
+                btn.onclick = () => handleAnswer(idx);
+                btn.className = 'option-btn w-full p-3.5 sm:p-4 rounded-2xl border-2 border-slate-700/80 bg-slate-800/60 hover:bg-slate-800 hover:border-emerald-500/60 text-left flex items-start gap-3.5 transition-all cursor-pointer group';
+
+                btn.innerHTML = `
+                    <span class="opt-letter w-8 h-8 rounded-xl bg-slate-700/90 group-hover:bg-emerald-500/20 group-hover:text-emerald-300 text-slate-200 font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0 transition">
+                        ${letters[idx]}
+                    </span>
+                    <span class="text-xs sm:text-sm text-slate-100 font-medium leading-relaxed pt-1">${optText}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Ubah label tombol lanjut pada soal terakhir
+            document.getElementById('btn-next-text').textContent =
+                (state.currentIndex === total - 1) ? 'Lihat Hasil Akhir' : 'Soal Berikutnya';
+
+            // Jalankan timer jika Mode Tantangan
+            if (state.mode === 'tantangan') {
+                startTimer();
+            }
+        }
+
+        function startTimer() {
+            state.timeLeft = 35;
+            const timerText = document.getElementById('timer-text');
+            const timerBox = document.getElementById('timer-box');
+            timerText.textContent = `${state.timeLeft}s`;
+            timerBox.classList.remove('text-rose-400', 'border-rose-500');
+            timerBox.classList.add('text-amber-400', 'border-slate-700');
+
+            state.timerInterval = setInterval(() => {
+                state.timeLeft--;
+                timerText.textContent = `${state.timeLeft}s`;
+
+                if (state.timeLeft <= 8) {
+                    timerBox.classList.remove('text-amber-400', 'border-slate-700');
+                    timerBox.classList.add('text-rose-400', 'border-rose-500');
+                }
+
+                if (state.timeLeft <= 0) {
+                    clearInterval(state.timerInterval);
+                    handleTimeout();
+                }
+            }, 1000);
+        }
+
+        function handleTimeout() {
+            if (state.answered) return;
+            state.answered = true;
+            state.streak = 0;
+            playSound('wrong');
+
+            const q = state.questions[state.currentIndex];
+            disableAllOptions(q.answer, -1);
+
+            state.history.push({
+                question: q,
+                userAnswer: -1,
+                isCorrect: false,
+                timedOut: true
+            });
+
+            showFeedback(false, 'Waktu Habis!', q.explanation);
+        }
+
+        function handleAnswer(selectedIndex) {
+            if (state.answered) return;
+            state.answered = true;
+            clearInterval(state.timerInterval);
+
+            const q = state.questions[state.currentIndex];
+            const isCorrect = (selectedIndex === q.answer);
+
+            disableAllOptions(q.answer, selectedIndex);
+
+            if (isCorrect) {
+                playSound('correct');
+                state.streak++;
+                if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+
+                // Perhitungan Skor
+                let earned = 100;
+                if (state.mode === 'tantangan') {
+                    // Bonus kecepatan (maks +35) + bonus combo
+                    const timeBonus = Math.max(0, state.timeLeft);
+                    const comboBonus = (state.streak - 1) * 15;
+                    earned += timeBonus + comboBonus;
+                } else {
+                    // Mode belajar tetap mendapat bonus combo ringan
+                    earned += (state.streak - 1) * 10;
+                }
+                if (state.hintUsed) earned = Math.max(50, earned - 20);
+
+                state.score += earned;
+                const scoreEl = document.getElementById('score-text');
+                scoreEl.textContent = state.score;
+                scoreEl.parentElement.classList.remove('animate-pop');
+                void scoreEl.offsetWidth;
+                scoreEl.parentElement.classList.add('animate-pop');
+
+                showFeedback(true, `Jawaban Benar! (+${earned} Poin)`, q.explanation);
+            } else {
+                playSound('wrong');
+                state.streak = 0;
+                const card = document.getElementById('question-card');
+                card.classList.remove('animate-shake');
+                void card.offsetWidth;
+                card.classList.add('animate-shake');
+
+                showFeedback(false, 'Kurang Tepat!', q.explanation);
+            }
+
+            // Simpan riwayat untuk layar hasil
+            state.history.push({
+                question: q,
+                userAnswer: selectedIndex,
+                isCorrect: isCorrect,
+                timedOut: false
+            });
+        }
+
+        function disableAllOptions(correctIdx, selectedIdx) {
+            document.getElementById('btn-5050').disabled = true;
+            document.getElementById('btn-hint').disabled = true;
+
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-slate-800', 'hover:border-emerald-500/60', 'cursor-pointer');
+                btn.classList.add('cursor-default');
+
+                const letterBadge = btn.querySelector('.opt-letter');
+
+                if (idx === correctIdx) {
+                    btn.className = 'option-btn w-full p-3.5 sm:p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500/20 text-left flex items-start gap-3.5 transition-all';
+                    letterBadge.className = 'opt-letter w-8 h-8 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0';
+                } else if (idx === selectedIdx && selectedIdx !== correctIdx) {
+                    btn.className = 'option-btn w-full p-3.5 sm:p-4 rounded-2xl border-2 border-rose-500 bg-rose-500/20 text-left flex items-start gap-3.5 transition-all';
+                    letterBadge.className = 'opt-letter w-8 h-8 rounded-xl bg-rose-500 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+        }
+
+        function showFeedback(isCorrect, title, explanation) {
+            const panel = document.getElementById('feedback-panel');
+            const banner = document.getElementById('feedback-banner');
+            const icon = document.getElementById('feedback-icon');
+            const titleEl = document.getElementById('feedback-title');
+            const expEl = document.getElementById('feedback-explanation');
+
+            if (isCorrect) {
+                banner.className = 'p-4 rounded-2xl mb-4 flex items-start gap-3 bg-emerald-500/15 border border-emerald-500/40';
+                icon.textContent = '✅';
+                titleEl.className = 'font-extrabold text-sm sm:text-base text-emerald-300';
+            } else {
+                banner.className = 'p-4 rounded-2xl mb-4 flex items-start gap-3 bg-rose-500/15 border border-rose-500/40';
+                icon.textContent = '❌';
+                titleEl.className = 'font-extrabold text-sm sm:text-base text-rose-300';
+            }
+
+            titleEl.textContent = title;
+            expEl.innerHTML = explanation;
+            panel.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            state.currentIndex++;
+            if (state.currentIndex < state.questions.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        /* --------------------------------------------------------------------------
+           7. FITUR BANTUAN (LIFELINES: 50:50 & HINT)
+           -------------------------------------------------------------------------- */
+        function updateLifelineUI() {
+            const btn5050 = document.getElementById('btn-5050');
+            document.getElementById('count-5050').textContent = state.lifeline5050;
+            btn5050.disabled = (state.lifeline5050 <= 0 || state.answered);
+        }
+
+        function useFiftyFifty() {
+            if (state.lifeline5050 <= 0 || state.answered) return;
+            playSound('hint');
+            state.lifeline5050--;
+            updateLifelineUI();
+            document.getElementById('btn-5050').disabled = true; // hanya 1x per soal
+
+            const q = state.questions[state.currentIndex];
+            const wrongIndices = [0, 1, 2, 3, 4].filter(i => i !== q.answer);
+            const toHide = shuffleArray(wrongIndices).slice(0, 2);
+
+            toHide.forEach(idx => {
+                const btn = document.getElementById(`opt-btn-${idx}`);
+                if (btn) {
+                    btn.disabled = true;
+                    btn.classList.add('opacity-25', 'line-through', 'pointer-events-none');
+                }
+            });
+        }
+
+        function useHint() {
+            if (state.hintUsed || state.answered) return;
+            playSound('hint');
+            state.hintUsed = true;
+            document.getElementById('btn-hint').disabled = true;
+
+            const q = state.questions[state.currentIndex];
+            document.getElementById('hint-text').innerHTML = q.hint;
+            document.getElementById('hint-box').classList.remove('hidden');
+        }
+
+        /* --------------------------------------------------------------------------
+           8. LAYAR HASIL, ANALISIS PENGUASAAN & UNDUH LAPORAN
+           -------------------------------------------------------------------------- */
+        function showResults() {
+            clearInterval(state.timerInterval);
+            playSound('finish');
+
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-result').classList.remove('hidden');
+
+            const total = state.questions.length;
+            const correctCount = state.history.filter(h => h.isCorrect).length;
+            const accuracy = Math.round((correctCount / total) * 100);
+
+            // Tentukan Predikat
+            let title = 'Perlu Mengulang Modul';
+            let trophy = '📚';
+            if (accuracy >= 90) {
+                title = 'Master Ekonom Nusantara!';
+                trophy = '🏆';
+            } else if (accuracy >= 75) {
+                title = 'Analis Ekonomi Andal!';
+                trophy = '🥇';
+            } else if (accuracy >= 60) {
+                title = 'Cukup Baik, Terus Berlatih!';
+                trophy = '🥈';
+            }
+
+            document.getElementById('result-trophy').textContent = trophy;
+            document.getElementById('result-title').textContent = title;
+            const modeLabel = state.mode === 'belajar' ? 'Mode Belajar' : 'Mode Tantangan';
+            document.getElementById('result-player-info').textContent = `${state.playerName} • ${modeLabel}`;
+
+            document.getElementById('res-score').textContent = state.score;
+            document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('res-correct').textContent = `${correctCount}/${total}`;
+            document.getElementById('res-streak').textContent = `${state.maxStreak}x`;
+
+            // Hitung rincian penguasaan per KP
+            const topics = [
+                { key: 'kp1', name: 'KP 1: Indeks Harga', color: 'from-emerald-500 to-teal-400' },
+                { key: 'kp2', name: 'KP 2: Inflasi & Kebijakan', color: 'from-amber-500 to-yellow-400' },
+                { key: 'kp3', name: 'KP 3: Permintaan & Penawaran Uang', color: 'from-sky-500 to-indigo-400' }
+            ];
+
+            const masteryContainer = document.getElementById('mastery-bars');
+            masteryContainer.innerHTML = '';
+
+            topics.forEach(t => {
+                const items = state.history.filter(h => h.question.topic === t.key);
+                if (items.length === 0) return;
+                const right = items.filter(h => h.isCorrect).length;
+                const pct = Math.round((right / items.length) * 100);
+
+                masteryContainer.innerHTML += `
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1.5">
+                            <span class="text-slate-200">${t.name}</span>
+                            <span class="text-slate-300">${right}/${items.length} Benar (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r ${t.color} rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Siapkan daftar tinjauan soal
+            renderReviewList();
+        }
+
+        function renderReviewList() {
+            const list = document.getElementById('review-list');
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            list.innerHTML = '';
+
+            state.history.forEach((item, index) => {
+                const q = item.question;
+                const statusBadge = item.isCorrect
+                    ? '<span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">✓ Benar</span>'
+                    : (item.timedOut
+                        ? '<span class="px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">⏱ Waktu Habis</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold">✕ Salah</span>');
+
+                const userChoiceText = item.userAnswer >= 0
+                    ? `${letters[item.userAnswer]}. ${q.options[item.userAnswer]}`
+                    : 'Tidak menjawab';
+
+                const correctChoiceText = `${letters[q.answer]}. ${q.options[q.answer]}`;
+
+                list.innerHTML += `
+                    <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 text-xs sm:text-sm space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-slate-400">Soal #${index + 1} • ${q.topicLabel}</span>
+                            ${statusBadge}
+                        </div>
+                        <div class="text-white font-medium leading-relaxed">${q.question}</div>
+                        <div class="pt-1 space-y-1 text-xs">
+                            <div class="${item.isCorrect ? 'text-emerald-400' : 'text-rose-400'}">
+                                <strong>Jawabanmu:</strong> ${userChoiceText}
+                            </div>
+                            ${!item.isCorrect ? `<div class="text-emerald-400"><strong>Kunci Jawaban:</strong> ${correctChoiceText}</div>` : ''}
+                            <div class="text-slate-300 bg-slate-800/70 p-2.5 rounded-xl mt-2">
+                                <strong>Pembahasan:</strong> ${q.explanation}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function toggleReviewSection() {
+            playSound('click');
+            const rev = document.getElementById('review-container');
+            rev.classList.toggle('hidden');
+            if (!rev.classList.contains('hidden')) {
+                rev.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function downloadReport() {
+            playSound('click');
+            const total = state.questions.length;
+            const correctCount = state.history.filter(h => h.isCorrect).length;
+            const accuracy = Math.round((correctCount / total) * 100);
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+
+            let content = `============================================================\n`;
+            content += `LAPORAN HASIL KUIS EKONOMI QUEST (SMA KELAS XI KD 3.4 & 4.4)\n`;
+            content += `Materi: Indeks Harga, Inflasi, Permintaan & Penawaran Uang\n`;
+            content += `============================================================\n`;
+            content += `Nama Siswa     : ${state.playerName}\n`;
+            content += `Mode Permainan : ${state.mode === 'belajar' ? 'Mode Belajar' : 'Mode Tantangan'}\n`;
+            content += `Skor Total     : ${state.score}\n`;
+            content += `Ketuntasan     : ${accuracy}% (${correctCount} dari ${total} soal benar)\n`;
+            content += `Combo Terbaik  : ${state.maxStreak}x\n`;
+            content += `Tanggal        : ${new Date().toLocaleString('id-ID')}\n`;
+            content += `============================================================\n\n`;
+            content += `RINCIAN JAWABAN:\n\n`;
+
+            state.history.forEach((item, idx) => {
+                const q = item.question;
+                const cleanQ = q.question.replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ').trim();
+                const userAns = item.userAnswer >= 0 ? `${letters[item.userAnswer]}. ${q.options[item.userAnswer]}` : 'Tidak menjawab';
+                const keyAns = `${letters[q.answer]}. ${q.options[q.answer]}`;
+
+                content += `${idx + 1}. [${q.topicLabel}] ${item.isCorrect ? '(BENAR)' : '(SALAH)'}\n`;
+                content += `   Soal       : ${cleanQ}\n`;
+                content += `   Jawabanmu  : ${userAns}\n`;
+                content += `   Kunci      : ${keyAns}\n`;
+                content += `   Pembahasan : ${q.explanation.replace(/<[^>]*>?/gm, '')}\n\n`;
+            });
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Hasil_Kuis_Ekonomi_${state.playerName.replace(/\s+/g, '_')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        /* --------------------------------------------------------------------------
+           9. NAVIGASI MODAL & RESET
+           -------------------------------------------------------------------------- */
+        function restartQuiz() {
+            playSound('click');
+            document.getElementById('review-container').classList.add('hidden');
+            startQuiz();
+        }
+
+        function confirmQuit() {
+            playSound('click');
+            const modal = document.getElementById('modal-quit');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQuitModal() {
+            playSound('click');
+            const modal = document.getElementById('modal-quit');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function quitToMenu() {
+            playSound('click');
+            clearInterval(state.timerInterval);
+            closeQuitModal();
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-start').classList.remove('hidden');
+        }
+
+        function toggleSummaryModal(show) {
+            playSound('click');
+            const modal = document.getElementById('modal-summary');
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+    </script>
+</body>
+</html>
